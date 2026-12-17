@@ -28,6 +28,43 @@ public class AudioConnectorStartRequestTests
             .Socket.HasBidirectionalAudio);
     }
 
+    [Theory]
+    [InlineData(AudioConnectorStartRequest.WebSocket.SubscriptionModeType.Selected)]
+    [InlineData(AudioConnectorStartRequest.WebSocket.SubscriptionModeType.All)]
+    [InlineData(AudioConnectorStartRequest.WebSocket.SubscriptionModeType.None)]
+    public void AudioConnectorStartRequest_ShouldSetSubscriptionMode(
+        AudioConnectorStartRequest.WebSocket.SubscriptionModeType subscriptionMode)
+    {
+        Assert.Equal(subscriptionMode, AudioConnectorStartRequestDataBuilder.Build()
+            .WithSubscriptionMode(subscriptionMode)
+            .Create()
+            .Socket.SubscriptionMode);
+    }
+
+    [Fact]
+    public void AudioConnectorStartRequest_ShouldOmitSubscriptionMode_GivenDefault()
+    {
+        var json = JsonConvert.SerializeObject(
+            AudioConnectorStartRequestDataBuilder.Build().Create().ToDataDictionary());
+
+        Assert.DoesNotContain("subscriptionMode", json);
+    }
+
+    [Theory]
+    [InlineData(AudioConnectorStartRequest.WebSocket.SubscriptionModeType.Selected, "selected")]
+    [InlineData(AudioConnectorStartRequest.WebSocket.SubscriptionModeType.All, "all")]
+    [InlineData(AudioConnectorStartRequest.WebSocket.SubscriptionModeType.None, "none")]
+    public void AudioConnectorStartRequest_ShouldSerializeSubscriptionMode(
+        AudioConnectorStartRequest.WebSocket.SubscriptionModeType subscriptionMode, string serializedValue)
+    {
+        var request = AudioConnectorStartRequestDataBuilder.Build()
+            .WithSubscriptionMode(subscriptionMode)
+            .Create();
+        var json = JsonConvert.SerializeObject(request.ToDataDictionary());
+
+        Assert.Contains($"\"subscriptionMode\":\"{serializedValue}\"", json);
+    }
+
     [Fact]
     public void AudioConnectorStartRequest_ShouldHaveEmptyHeaders_GivenHeadersAreNotProvided()
     {
