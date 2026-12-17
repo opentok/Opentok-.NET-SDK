@@ -1,0 +1,29 @@
+OpenTokTest/AudioConnectorStartRequestDataBuilder.cs
+  s_58a4549f314578::t_23bee07a1f5f8b 17
+  s_58a4549f314578::t_6034a80491a3c1 97-98
+OpenTokTest/AudioConnectorStartRequestTests.cs
+  s_58a4549f314578::t_659adfb6c06a59 53-58,61,65
+  s_58a4549f314578::t_c758390eef474d 31-52,59-60,62-64,66-67
+OpenTok/AudioConnectorStartRequest.cs
+  s_58a4549f314578::t_f6d5f23e23bd74 149-150,155-158,175,177
+  s_58a4549f314578::t_4e5a39be2d0cf1 151-154
+  s_58a4549f314578::t_4e1e6f39ef5187 105-106
+  s_58a4549f314578::t_843ced555de045 176
+  s_58a4549f314578::t_c085a899784850 178-180
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.16",
+  "base_commit_sha": "a0aa03dd337df721c3f429d2aad413b1d45eefde",
+  "prompts": {},
+  "sessions": {
+    "s_58a4549f314578": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_e7c3b8d3-38b0-4caa-ab4d-d9c9f9d520a6",
+        "model": "auto"
+      },
+      "human_author": "Toni Padilla <toni.padilla@vonage.com>"
+    }
+  }
+}
