@@ -102,7 +102,8 @@ namespace OpenTokSDK
             /// </param>
             /// <param name="audioRate">The audio sampling rate in Hz.</param>
             /// <param name="bidirectionalAudio">Indicates whether bidirectional audio is enabled or not.</param>
-            public WebSocket(Uri uri, string[] streams = null, Dictionary<string, string> headers = null, SupportedAudioRates audioRate = SupportedAudioRates.AUDIO_RATE_8000Hz, bool bidirectionalAudio = false)
+            /// <param name="subscriptionMode">Controls which streams the WebSocket subscribes to.</param>
+            public WebSocket(Uri uri, string[] streams = null, Dictionary<string, string> headers = null, SupportedAudioRates audioRate = SupportedAudioRates.AUDIO_RATE_8000Hz, bool bidirectionalAudio = false, SubscriptionModeType? subscriptionMode = null)
             {
                 ValidateUri(uri);
                 this.Uri = uri;
@@ -110,6 +111,7 @@ namespace OpenTokSDK
                 this.Headers = headers ?? new Dictionary<string, string>();
                 this.AudioRate = audioRate;
                 this.HasBidirectionalAudio = bidirectionalAudio;
+                this.SubscriptionMode = subscriptionMode;
             }
 
             /// <summary>
@@ -144,6 +146,16 @@ namespace OpenTokSDK
             /// </summary>
             [JsonProperty(PropertyName = "bidirectional")]
             public bool HasBidirectionalAudio { get; set; }
+
+            /// <summary>
+            /// Controls which streams the WebSocket subscribes to. Selected subscribes to the streams in the request,
+            /// All subscribes to every stream and ignores the streams collection, and None subscribes to no streams.
+            /// With Selected, a missing or empty streams collection behaves like None; None requires a bidirectional
+            /// connection. If omitted, the API uses the legacy streams behavior.
+            /// </summary>
+            [JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter), true)]
+            [JsonProperty(PropertyName = "subscriptionMode", NullValueHandling = NullValueHandling.Ignore)]
+            public SubscriptionModeType? SubscriptionMode { get; set; }
             
             /// <summary>
             ///     Configures how audio is serialized on the WebSocket wire. By default, audio is sent as raw binary PCM 16-bit
@@ -160,6 +172,27 @@ namespace OpenTokSDK
                 }
             }
             
+            /// <summary>
+            ///     Controls which streams the WebSocket subscribes to.
+            /// </summary>
+            public enum SubscriptionModeType
+            {
+                /// <summary>
+                ///     Subscribe to the streams in the request.
+                /// </summary>
+                Selected,
+
+                /// <summary>
+                ///     Subscribe to every stream and ignore the streams collection.
+                /// </summary>
+                All,
+
+                /// <summary>
+                ///     Subscribe to no streams.
+                /// </summary>
+                None,
+            }
+
             /// <summary>
             ///     A number representing the audio sampling rate in Hz.
             /// </summary>

@@ -14,6 +14,7 @@ namespace OpenTokSDKTest
         private Uri uri;
         private AudioConnectorStartRequest.WebSocket.SupportedAudioRates rate;
         private bool bidirectionalAudio;
+        private AudioConnectorStartRequest.WebSocket.SubscriptionModeType? subscriptionMode;
         private AudioConnectorStartRequest.AudioTransport audioTransport;
 
         private AudioConnectorStartRequestDataBuilder()
@@ -78,6 +79,13 @@ namespace OpenTokSDKTest
             return this;
         }
 
+        public AudioConnectorStartRequestDataBuilder WithSubscriptionMode(
+            AudioConnectorStartRequest.WebSocket.SubscriptionModeType value)
+        {
+            subscriptionMode = value;
+            return this;
+        }
+
         public AudioConnectorStartRequestDataBuilder WithAudioTransport(AudioConnectorStartRequest.AudioTransport transport)
         {
             audioTransport = transport;
@@ -86,7 +94,8 @@ namespace OpenTokSDKTest
 
         public AudioConnectorStartRequest Create()
         {
-            var socket = new AudioConnectorStartRequest.WebSocket(uri, streams?.ToArray(), headers, rate, bidirectionalAudio)
+            var socket = new AudioConnectorStartRequest.WebSocket(uri, streams?.ToArray(), headers, rate, bidirectionalAudio,
+                subscriptionMode)
                 {
                     AudioTransport = audioTransport
                 };
